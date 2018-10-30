@@ -187,6 +187,9 @@ set_policy() {
 		    && $IPTABLES_CMD -t mangle -P FORWARD $policy \
 		    || let ret+=1
 		;;
+	    security)
+	        # Ignore the security table
+	        ;;
 	    *)
 	        let ret+=1
 		;;
