@@ -7,7 +7,7 @@
 Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 Version: 1.8.2
-Release: 9%{?dist}
+Release: 9%{?dist}.1
 Source: http://www.netfilter.org/projects/iptables/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -73,6 +73,7 @@ Patch49: 0049-xshared-Explicitly-pass-target-to-command_jump.patch
 Patch50: 0050-nft-Don-t-assume-NFTNL_RULE_USERDATA-holds-a-comment.patch
 Patch51: 0051-nft-Introduce-UDATA_TYPE_EBTABLES_POLICY.patch
 Patch52: 0052-ebtables-nft-Support-user-defined-chain-policies.patch
+Patch53: 0053-xtables-save-Fix-table-not-found-error-message.patch
 URL: http://www.netfilter.org/
 # pf.os: ISC license
 # iptables-apply: Artistic Licence 2.0
@@ -442,6 +443,9 @@ done
 %doc %{_mandir}/man8/ebtables.8*
 
 %changelog
+* Tue Jun 04 2019 Phil Sutter <psutter@redhat.com> - 1.8.2-9.1
+- xtables-save: Fix table not found error message
+
 * Fri Feb 08 2019 Phil Sutter - 1.8.2-9
 - ebtables-nft: Support user-defined chain policies
 
