@@ -1,4 +1,4 @@
-From 7fe7c604d819d0b827f2abce253280b38a374cf1 Mon Sep 17 00:00:00 2001
+From a69b9119bde58b372acb1c3914ee90f2ed48afb8 Mon Sep 17 00:00:00 2001
 From: Phil Sutter <psutter@redhat.com>
 Date: Mon, 17 Sep 2018 11:39:50 +0200
 Subject: [PATCH] iptables-apply: Use mktemp instead of tempfile
@@ -31,5 +31,5 @@ index 819ca4a459c42..a685b6bbcd7dc 100755
  		      FPE USR1 SEGV USR2 PIPE ALRM TERM
  
 -- 
-2.21.0
+2.24.0
 
