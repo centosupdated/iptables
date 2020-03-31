@@ -1,5 +1,7 @@
 [Unit]
 Description=IPv4 firewall with iptables
+Before=network-pre.target
+Wants=network-pre.target
 After=syslog.target
 AssertPathExists=/etc/sysconfig/iptables
 
