@@ -7,7 +7,7 @@
 Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 Version: 1.4.21
-Release: 33%{?dist}
+Release: 34%{?dist}
 Source: http://www.netfilter.org/projects/iptables/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -75,6 +75,8 @@ Patch55: extensions-Initialize-linear-mapping-of-symbols-in-_.patch
 Patch56: xtables-Introduce-and-use-common-function-to-parse-v.patch
 Patch57: iptables-xml-fix-segfault-if-missing-space-after-A.patch
 Patch58: man-iptables-save-Add-note-about-module-autoloading.patch
+Patch59: xtables-restore-Fix-table-parameter-check.patch
+Patch60: xtables-restore-Unbreak-tables-restore.patch
 
 Group: System Environment/Base
 URL: http://www.netfilter.org/
@@ -304,6 +306,10 @@ done
 
 
 %changelog
+* Wed Oct 23 2019 Phil Sutter <psutter@redhat.com> - 1.4.21-34
+- Fix iptables-restore for rules with '-' and 't' in comments (RHBZ#1749700)
+- Make services start before network-pre.target is reached (RHBZ#1736765)
+
 * Thu Apr 18 2019 Phil Sutter <psutter@redhat.com> - 1.4.21-33
 - man: iptables-save: Add note about module autoloading (RHBZ#1691380)
 
