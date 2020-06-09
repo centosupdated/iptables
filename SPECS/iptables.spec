@@ -17,7 +17,7 @@ Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 URL: http://www.netfilter.org/projects/iptables
 Version: 1.8.4
-Release: 10%{?dist}
+Release: 13%{?dist}
 Source: %{url}/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -34,23 +34,29 @@ Source11: %{url}/files/%{name}-%{version_old}.tar.bz2
 Source12: 0003-extensions-format-security-fixes-in-libip-6-t_icmp.patch
 %endif
 
-Patch1: 0001-iptables-apply-Use-mktemp-instead-of-tempfile.patch
-Patch2: 0002-xtables-restore-Fix-parser-feed-from-line-buffer.patch
-Patch3: 0003-xtables-restore-Avoid-access-of-uninitialized-data.patch
-Patch4: 0004-extensions-time-Avoid-undefined-shift.patch
-Patch5: 0005-extensions-cluster-Avoid-undefined-shift.patch
-Patch6: 0006-libxtables-Avoid-buffer-overrun-in-xtables_compatibl.patch
-Patch7: 0007-xtables-translate-Guard-strcpy-call-in-xlate_ifname.patch
-Patch8: 0008-extensions-among-Check-call-to-fstat.patch
-Patch9: 0009-uapi-netfilter-Avoid-undefined-left-shift-in-xt_sctp.patch
+Patch01: 0001-iptables-apply-Use-mktemp-instead-of-tempfile.patch
+Patch02: 0002-xtables-restore-Fix-parser-feed-from-line-buffer.patch
+Patch03: 0003-xtables-restore-Avoid-access-of-uninitialized-data.patch
+Patch04: 0004-extensions-time-Avoid-undefined-shift.patch
+Patch05: 0005-extensions-cluster-Avoid-undefined-shift.patch
+Patch06: 0006-libxtables-Avoid-buffer-overrun-in-xtables_compatibl.patch
+Patch07: 0007-xtables-translate-Guard-strcpy-call-in-xlate_ifname.patch
+Patch08: 0008-extensions-among-Check-call-to-fstat.patch
+Patch09: 0009-uapi-netfilter-Avoid-undefined-left-shift-in-xt_sctp.patch
 Patch10: 0010-xtables-translate-Fix-for-interface-name-corner-case.patch
 Patch11: 0011-xtables-translate-Fix-for-iface.patch
 Patch12: 0012-tests-shell-Fix-skip-checks-with-host-mode.patch
 Patch13: 0013-xtables-restore-fix-for-noflush-and-empty-lines.patch
 Patch14: 0014-iptables-test.py-Fix-host-mode.patch
-Patch15: 0015-xtables-monitor-Fix-segfault-when-tracing.patch
+Patch15: 0015-xtables-Review-nft_init.patch
 Patch16: 0016-nft-cache-Fix-nft_release_cache-under-stress.patch
 Patch17: 0017-nft-cache-Fix-iptables-save-segfault-under-stress.patch
+Patch18: 0018-ebtables-among-Support-mixed-MAC-and-MAC-IP-entries.patch
+Patch19: 0019-xtables-Align-effect-of-4-6-options-with-legacy.patch
+Patch20: 0020-xtables-Drop-4-and-6-support-from-xtables-save-resto.patch
+Patch21: 0021-nfnl_osf-Fix-broken-conversion-to-nfnl_query.patch
+Patch22: 0022-nfnl_osf-Improve-error-handling.patch
+Patch23: 0023-nft-cache-Reset-genid-when-rebuilding-cache.patch
 
 # pf.os: ISC license
 # iptables-apply: Artistic Licence 2.0
@@ -459,6 +465,19 @@ done
 %doc %{_mandir}/man8/ebtables*.8*
 
 %changelog
+* Fri May 29 2020 Phil Sutter <psutter@redhat.com> - 1.8.4-13
+- Fix for endless loop in iptables-restore --test
+
+* Tue May 26 2020 Phil Sutter <psutter@redhat.com> - 1.8.4-12
+- Unbreak nfnl_osf tool
+
+* Tue May 19 2020 Phil Sutter <psutter@redhat.com> - 1.8.4-11
+- Complete ebtables-nft among match support
+- Replace RHEL-only xtables-monitor fix with upstream solution
+- xtables: Align effect of -4/-6 options with legacy
+- xtables: Drop -4 and -6 support from xtables-{save,restore}
+- Review systemd unit files
+
 * Tue Mar 17 2020 Phil Sutter <psutter@redhat.com> - 1.8.4-10
 - Fix for iptables-restore segfault under pressure
 - Fix for iptables-save segfault under pressure
