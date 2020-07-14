@@ -17,7 +17,7 @@ Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 URL: http://www.netfilter.org/projects/iptables
 Version: 1.8.4
-Release: 13%{?dist}
+Release: 14%{?dist}
 Source: %{url}/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -57,6 +57,8 @@ Patch20: 0020-xtables-Drop-4-and-6-support-from-xtables-save-resto.patch
 Patch21: 0021-nfnl_osf-Fix-broken-conversion-to-nfnl_query.patch
 Patch22: 0022-nfnl_osf-Improve-error-handling.patch
 Patch23: 0023-nft-cache-Reset-genid-when-rebuilding-cache.patch
+Patch24: 0024-nft-Fix-for-F-in-iptables-dumps.patch
+Patch25: 0025-tests-shell-Test-F-in-dump-files.patch
 
 # pf.os: ISC license
 # iptables-apply: Artistic Licence 2.0
@@ -465,6 +467,10 @@ done
 %doc %{_mandir}/man8/ebtables*.8*
 
 %changelog
+* Wed Jun 24 2020 Phil Sutter <psutter@redhat.com> - 1.8.4-14
+- nft: Fix for '-F' in iptables dumps
+- tests: shell: Test -F in dump files
+
 * Fri May 29 2020 Phil Sutter <psutter@redhat.com> - 1.8.4-13
 - Fix for endless loop in iptables-restore --test
 
