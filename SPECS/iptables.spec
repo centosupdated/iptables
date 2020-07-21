@@ -17,7 +17,7 @@ Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 URL: http://www.netfilter.org/projects/iptables
 Version: 1.8.4
-Release: 10%{?dist}
+Release: 10%{?dist}.1
 Source: %{url}/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -51,6 +51,7 @@ Patch14: 0014-iptables-test.py-Fix-host-mode.patch
 Patch15: 0015-xtables-monitor-Fix-segfault-when-tracing.patch
 Patch16: 0016-nft-cache-Fix-nft_release_cache-under-stress.patch
 Patch17: 0017-nft-cache-Fix-iptables-save-segfault-under-stress.patch
+Patch18: 0018-nft-cache-Reset-genid-when-rebuilding-cache.patch
 
 # pf.os: ISC license
 # iptables-apply: Artistic Licence 2.0
@@ -459,6 +460,9 @@ done
 %doc %{_mandir}/man8/ebtables*.8*
 
 %changelog
+* Tue Jun 09 2020 Phil Sutter <psutter@redhat.com> - 1.8.4-10.1
+- Fix for hanging iptables-restore --test
+
 * Tue Mar 17 2020 Phil Sutter <psutter@redhat.com> - 1.8.4-10
 - Fix for iptables-restore segfault under pressure
 - Fix for iptables-save segfault under pressure
