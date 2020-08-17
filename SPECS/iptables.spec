@@ -17,7 +17,7 @@ Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 URL: http://www.netfilter.org/projects/iptables
 Version: 1.8.4
-Release: 14%{?dist}
+Release: 15%{?dist}
 Source: %{url}/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -467,6 +467,9 @@ done
 %doc %{_mandir}/man8/ebtables*.8*
 
 %changelog
+* Sat Aug 15 2020 Phil Sutter <psutter@redhat.com> - 1.8.4-15
+- Ignore sysctl files not suffixed '.conf'
+
 * Wed Jun 24 2020 Phil Sutter <psutter@redhat.com> - 1.8.4-14
 - nft: Fix for '-F' in iptables dumps
 - tests: shell: Test -F in dump files
