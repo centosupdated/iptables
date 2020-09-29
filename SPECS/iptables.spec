@@ -7,7 +7,7 @@
 Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 Version: 1.4.21
-Release: 34%{?dist}
+Release: 35%{?dist}
 Source: http://www.netfilter.org/projects/iptables/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -77,6 +77,8 @@ Patch57: iptables-xml-fix-segfault-if-missing-space-after-A.patch
 Patch58: man-iptables-save-Add-note-about-module-autoloading.patch
 Patch59: xtables-restore-Fix-table-parameter-check.patch
 Patch60: xtables-restore-Unbreak-tables-restore.patch
+Patch61: nfnl_osf-Fix-broken-conversion-to-nfnl_query.patch
+Patch62: nfnl_osf-Improve-error-handling.patch
 
 Group: System Environment/Base
 URL: http://www.netfilter.org/
@@ -306,6 +308,9 @@ done
 
 
 %changelog
+* Tue May 19 2020 Phil Sutter <psutter@redhat.com> - 1.4.21-35
+- Unbreak nfnl_osf tool and fix duplicate entries handling (RHBZ#1829820)
+
 * Wed Oct 23 2019 Phil Sutter <psutter@redhat.com> - 1.4.21-34
 - Fix iptables-restore for rules with '-' and 't' in comments (RHBZ#1749700)
 - Make services start before network-pre.target is reached (RHBZ#1736765)
