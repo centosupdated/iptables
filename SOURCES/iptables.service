@@ -1,7 +1,8 @@
 [Unit]
 Description=IPv4 firewall with iptables
-After=syslog.target
 AssertPathExists=/etc/sysconfig/iptables
+Before=network-pre.target
+Wants=network-pre.target
 
 [Service]
 Type=oneshot
@@ -15,4 +16,4 @@ StandardOutput=syslog
 StandardError=syslog
 
 [Install]
-WantedBy=basic.target
+WantedBy=multi-user.target

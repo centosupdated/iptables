@@ -1,4 +1,4 @@
-From f2f7731420d56e7164d352d62184408d9570bef1 Mon Sep 17 00:00:00 2001
+From 3b98024d952d265d50078c5b7ad04c9c65373733 Mon Sep 17 00:00:00 2001
 From: Phil Sutter <psutter@redhat.com>
 Date: Fri, 29 May 2020 19:33:22 +0200
 Subject: [PATCH] nft: cache: Reset genid when rebuilding cache
@@ -33,5 +33,5 @@ index 07265b7795e4f..bc6e7f7eaebfb 100644
  	__nft_build_cache(h, level, NULL, NULL, NULL);
  }
 -- 
-2.27.0
+2.26.2
 
