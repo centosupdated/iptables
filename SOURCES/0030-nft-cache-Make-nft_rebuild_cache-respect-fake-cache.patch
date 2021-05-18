@@ -1,4 +1,4 @@
-From b38c6a7e467380f7938a125cfd2f3a2902a4dad4 Mon Sep 17 00:00:00 2001
+From 2c183a2457d8640aaee3a98fc8fea70bf64d46f2 Mon Sep 17 00:00:00 2001
 From: Phil Sutter <phil@nwl.cc>
 Date: Sat, 29 Feb 2020 02:08:26 +0100
 Subject: [PATCH] nft: cache: Make nft_rebuild_cache() respect fake cache
