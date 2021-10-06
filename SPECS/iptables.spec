@@ -17,7 +17,7 @@ Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 URL: http://www.netfilter.org/projects/iptables
 Version: 1.8.4
-Release: 17%{?dist}
+Release: 20%{?dist}
 Source: %{url}/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -77,6 +77,21 @@ Patch40: 0040-extensions-libxt_CT-add-translation-for-NOTRACK.patch
 Patch41: 0041-nft-Fix-command-name-in-ip6tables-error-message.patch
 Patch42: 0042-tests-shell-Merge-and-extend-return-codes-test.patch
 Patch43: 0043-extensions-dccp-Fix-for-DCCP-type-INVALID.patch
+Patch44: 0044-xtables-monitor-Fix-ip6tables-rule-printing.patch
+Patch45: 0045-xtables-monitor-fix-rule-printing.patch
+Patch46: 0046-xtables-monitor-fix-packet-family-protocol.patch
+Patch47: 0047-xtables-monitor-print-packet-first.patch
+Patch48: 0048-xtables-monitor.patch
+Patch49: 0049-nft-Fix-bitwise-expression-avoidance-detection.patch
+Patch50: 0050-xtables-translate-Fix-translation-of-odd-netmasks.patch
+Patch51: 0051-Eliminate-inet_aton-and-inet_ntoa.patch
+Patch52: 0052-xtables-arp-Don-t-use-ARPT_INV_.patch
+Patch53: 0053-nft-arp-Make-use-of-ipv4_addr_to_string.patch
+Patch54: 0054-extensions-SECMARK-Implement-revision-1.patch
+Patch55: 0055-extensions-sctp-Fix-nftables-translation.patch
+Patch56: 0056-extensions-sctp-Translate-chunk-types-option.patch
+Patch57: 0057-extensions-SECMARK-Use-a-better-context-in-test-case.patch
+Patch58: 0058-nft-cache-Retry-if-kernel-returns-EINTR.patch
 
 # pf.os: ISC license
 # iptables-apply: Artistic Licence 2.0
@@ -485,6 +500,25 @@ done
 %doc %{_mandir}/man8/ebtables*.8*
 
 %changelog
+* Wed Aug 04 2021 Phil Sutter <psutter@redhat.com> - 1.8.4-20
+- extensions: SECMARK: Use a better context in test case
+- extensions: sctp: Translate --chunk-types option
+- extensions: sctp: Fix nftables translation
+- extensions: SECMARK: Implement revision 1
+- nft: cache: Retry if kernel returns EINTR
+
+* Fri Jun 18 2021 Phil Sutter <psutter@redhat.com> - 1.8.4-19
+- Fix for rpminspect results
+
+* Mon May 24 2021 Phil Sutter <psutter@redhat.com> - 1.8.4-18
+- xtables-translate: Fix translation of odd netmasks
+- nft: Fix bitwise expression avoidance detection
+- xtables-monitor: 'LL=0x304' is not very convenient, print LOOPBACK instead.
+- xtables-monitor: print packet first
+- xtables-monitor: fix packet family protocol
+- xtables-monitor: fix rule printing
+- xtables-monitor: Fix ip6tables rule printing
+
 * Thu Dec 10 2020 Phil Sutter <psutter@redhat.com> - 1.8.4-17
 - extensions: dccp: Fix for DCCP type 'INVALID'
 - tests: shell: Merge and extend return codes test
