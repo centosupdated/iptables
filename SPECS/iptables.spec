@@ -17,7 +17,7 @@ Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 URL: http://www.netfilter.org/projects/iptables
 Version: 1.8.4
-Release: 20%{?dist}
+Release: 21%{?dist}
 Source: %{url}/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -92,6 +92,9 @@ Patch55: 0055-extensions-sctp-Fix-nftables-translation.patch
 Patch56: 0056-extensions-sctp-Translate-chunk-types-option.patch
 Patch57: 0057-extensions-SECMARK-Use-a-better-context-in-test-case.patch
 Patch58: 0058-nft-cache-Retry-if-kernel-returns-EINTR.patch
+Patch59: 0059-doc-ebtables-nft.8-Adjust-for-missing-atomic-options.patch
+Patch60: 0060-ebtables-Dump-atomic-waste.patch
+Patch61: 0061-extensions-hashlimit-Fix-tests-with-HZ-100.patch
 
 # pf.os: ISC license
 # iptables-apply: Artistic Licence 2.0
@@ -500,6 +503,11 @@ done
 %doc %{_mandir}/man8/ebtables*.8*
 
 %changelog
+* Thu Oct 07 2021 Phil Sutter <psutter@redhat.com> - 1.8.4-21
+- extensions: hashlimit: Fix tests with HZ=100
+- ebtables: Dump atomic waste
+- doc: ebtables-nft.8: Adjust for missing atomic-options
+
 * Wed Aug 04 2021 Phil Sutter <psutter@redhat.com> - 1.8.4-20
 - extensions: SECMARK: Use a better context in test case
 - extensions: sctp: Translate --chunk-types option
