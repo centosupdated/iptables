@@ -17,7 +17,7 @@ Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 URL: http://www.netfilter.org/projects/iptables
 Version: 1.8.4
-Release: 17%{?dist}
+Release: 17%{?dist}.1
 Source: %{url}/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -77,6 +77,7 @@ Patch40: 0040-extensions-libxt_CT-add-translation-for-NOTRACK.patch
 Patch41: 0041-nft-Fix-command-name-in-ip6tables-error-message.patch
 Patch42: 0042-tests-shell-Merge-and-extend-return-codes-test.patch
 Patch43: 0043-extensions-dccp-Fix-for-DCCP-type-INVALID.patch
+Patch44: 0044-nft-cache-Retry-if-kernel-returns-EINTR.patch
 
 # pf.os: ISC license
 # iptables-apply: Artistic Licence 2.0
@@ -485,6 +486,9 @@ done
 %doc %{_mandir}/man8/ebtables*.8*
 
 %changelog
+* Wed Aug 04 2021 Phil Sutter <psutter@redhat.com> - 1.8.4-17.1
+- nft: cache: Retry if kernel returns EINTR
+
 * Thu Dec 10 2020 Phil Sutter <psutter@redhat.com> - 1.8.4-17
 - extensions: dccp: Fix for DCCP type 'INVALID'
 - tests: shell: Merge and extend return codes test
