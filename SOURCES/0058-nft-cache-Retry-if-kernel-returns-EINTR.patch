@@ -1,4 +1,4 @@
-From 49b00c1d89ab0f0b1a2ebf5bb9207311e8ea164e Mon Sep 17 00:00:00 2001
+From 681cb811e4cb8c5f22fd0fae60a3533289657705 Mon Sep 17 00:00:00 2001
 From: Phil Sutter <psutter@redhat.com>
 Date: Wed, 4 Aug 2021 17:14:05 +0200
 Subject: [PATCH] nft: cache: Retry if kernel returns EINTR
