@@ -16,7 +16,7 @@ Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 URL: https://www.netfilter.org/projects/iptables
 Version: 1.8.7
-Release: 23%{?dist}
+Release: 26%{?dist}
 Source: %{url}/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -48,6 +48,11 @@ Patch16: 0016-extensions-sctp-Fix-nftables-translation.patch
 Patch17: 0017-doc-Add-deprecation-notices-to-all-relevant-man-page.patch
 Patch18: 0018-nft-cache-Sort-chains-on-demand-only.patch
 Patch19: 0019-nft-Increase-BATCH_PAGE_SIZE-to-support-huge-ruleset.patch
+Patch20: 0020-nft-Use-xtables_malloc-in-mnl_err_list_node_add.patch
+Patch21: 0021-doc-ebtables-nft.8-Adjust-for-missing-atomic-options.patch
+Patch22: 0022-ebtables-Dump-atomic-waste.patch
+Patch23: 0023-nft-Fix-for-non-verbose-check-command.patch
+Patch24: 0024-tests-shell-Assert-non-verbose-mode-is-silent.patch
 
 # pf.os: ISC license
 # iptables-apply: Artistic 2.0
@@ -184,6 +189,7 @@ a safer way to update iptables remotely.
 Summary: nftables compatibility for iptables, arptables and ebtables
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Requires(post): %{_sbindir}/update-alternatives
+Requires(post): %{_bindir}/readlink
 Requires(postun): %{_sbindir}/update-alternatives
 Provides: arptables-helper
 Provides: iptables
@@ -462,6 +468,18 @@ fi
 %ghost %{_mandir}/man8/ebtables.8.gz
 
 %changelog
+* Mon Oct 11 2021 Phil Sutter <psutter@redhat.com> - 1.8.7-26
+- tests/shell: Assert non-verbose mode is silent
+- nft: Fix for non-verbose check command
+
+* Wed Oct 06 2021 Phil Sutter <psutter@redhat.com> - 1.8.7-25
+- ebtables: Dump atomic waste
+- doc: ebtables-nft.8: Adjust for missing atomic-options
+- nft: Use xtables_malloc() in mnl_err_list_node_add()
+
+* Fri Oct 01 2021 Phil Sutter <psutter@redhat.com> - 1.8.7-24
+- Add missing readlink required for iptables-nft(post)
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.8.7-23
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
