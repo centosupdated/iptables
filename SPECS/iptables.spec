@@ -16,7 +16,7 @@ Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 URL: https://www.netfilter.org/projects/iptables
 Version: 1.8.7
-Release: 26%{?dist}
+Release: 28%{?dist}
 Source: %{url}/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -53,6 +53,8 @@ Patch21: 0021-doc-ebtables-nft.8-Adjust-for-missing-atomic-options.patch
 Patch22: 0022-ebtables-Dump-atomic-waste.patch
 Patch23: 0023-nft-Fix-for-non-verbose-check-command.patch
 Patch24: 0024-tests-shell-Assert-non-verbose-mode-is-silent.patch
+Patch25: 0025-extensions-SECMARK-Implement-revision-1.patch
+Patch26: 0026-extensions-SECMARK-Use-a-better-context-in-test-case.patch
 
 # pf.os: ISC license
 # iptables-apply: Artistic 2.0
@@ -468,6 +470,12 @@ fi
 %ghost %{_mandir}/man8/ebtables.8.gz
 
 %changelog
+* Wed Feb 16 2022 Phil Sutter <psutter@redhat.com> - 1.8.7-28
+- extensions: SECMARK: Use a better context in test case
+
+* Fri Jan 28 2022 Phil Sutter <psutter@redhat.com> - 1.8.7-27
+- extensions: SECMARK: Implement revision 1
+
 * Mon Oct 11 2021 Phil Sutter <psutter@redhat.com> - 1.8.7-26
 - tests/shell: Assert non-verbose mode is silent
 - nft: Fix for non-verbose check command
