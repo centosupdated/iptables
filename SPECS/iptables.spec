@@ -17,7 +17,7 @@ Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 URL: http://www.netfilter.org/projects/iptables
 Version: 1.8.4
-Release: 22%{?dist}
+Release: 23%{?dist}
 Source: %{url}/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -96,6 +96,20 @@ Patch59: 0059-doc-ebtables-nft.8-Adjust-for-missing-atomic-options.patch
 Patch60: 0060-ebtables-Dump-atomic-waste.patch
 Patch61: 0061-extensions-hashlimit-Fix-tests-with-HZ-100.patch
 Patch62: 0062-extensions-hashlimit-Fix-tests-with-HZ-1000.patch
+Patch63: 0063-nft-Simplify-immediate-parsing.patch
+Patch64: 0064-nft-Speed-up-immediate-parsing.patch
+Patch65: 0065-xshared-Prefer-xtables_chain_protos-lookup-over-getp.patch
+Patch66: 0066-xshared-Merge-and-share-parse_chain.patch
+Patch67: 0067-nft-Reject-standard-targets-as-chain-names-when-rest.patch
+Patch68: 0068-libxtables-Implement-notargets-hash-table.patch
+Patch69: 0069-libxtables-Boost-rule-target-checks-by-announcing-ch.patch
+Patch70: 0070-Use-proto_to_name-from-xshared-in-more-places.patch
+Patch71: 0071-libxtables-Register-only-the-highest-revision-extens.patch
+Patch72: 0072-xshared-Fix-response-to-unprivileged-users.patch
+Patch73: 0073-Improve-error-messages-for-unsupported-extensions.patch
+Patch74: 0074-nft-Fix-EPERM-handling-for-extensions-without-rev-0.patch
+Patch75: 0075-tests-shell-Check-overhead-in-iptables-save-and-rest.patch
+Patch76: 0076-libxtables-Fix-unsupported-extension-warning-corner-.patch
 
 # pf.os: ISC license
 # iptables-apply: Artistic Licence 2.0
@@ -504,6 +518,22 @@ done
 %doc %{_mandir}/man8/ebtables*.8*
 
 %changelog
+* Fri Jul 01 2022 Phil Sutter <psutter@redhat.com> - 1.8.4-23
+- libxtables: Fix unsupported extension warning corner case
+- tests: shell: Check overhead in iptables-save and -restore
+- nft: Fix EPERM handling for extensions without rev 0
+- Improve error messages for unsupported extensions
+- xshared: Fix response to unprivileged users
+- libxtables: Register only the highest revision extension
+- Use proto_to_name() from xshared in more places
+- libxtables: Boost rule target checks by announcing chain names
+- libxtables: Implement notargets hash table
+- nft: Reject standard targets as chain names when restoring
+- xshared: Merge and share parse_chain()
+- xshared: Prefer xtables_chain_protos lookup over getprotoent
+- nft: Speed up immediate parsing
+- nft: Simplify immediate parsing
+
 * Mon Nov 29 2021 Phil Sutter <psutter@redhat.com> - 1.8.4-22
 - extensions: hashlimit: Fix tests with HZ=1000
 
