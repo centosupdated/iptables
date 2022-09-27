@@ -1,4 +1,4 @@
-From 45664de1be104ce9716227a0ad11ef2343ece3df Mon Sep 17 00:00:00 2001
+From 231626933e5fd54b8d9e66dfc9a8a374a9192121 Mon Sep 17 00:00:00 2001
 From: Phil Sutter <psutter@redhat.com>
 Date: Fri, 16 Jul 2021 21:51:49 +0200
 Subject: [PATCH] extensions: SECMARK: Use a better context in test case

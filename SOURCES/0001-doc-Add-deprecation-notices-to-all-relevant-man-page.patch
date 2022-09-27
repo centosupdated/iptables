@@ -1,4 +1,4 @@
-From 635e4c4e7f3581a7cc8c04244ae3de239ad84935 Mon Sep 17 00:00:00 2001
+From 7ef75f20c338d0f09b50633aa0d5d83c868015ab Mon Sep 17 00:00:00 2001
 From: Phil Sutter <psutter@redhat.com>
 Date: Thu, 17 Jun 2021 18:44:28 +0200
 Subject: [PATCH] doc: Add deprecation notices to all relevant man pages
@@ -116,10 +116,10 @@ index ea31e0842acd4..ec5b993a41e8b 100644
  .PP
  .BR "" "See " https://wiki.nftables.org
 diff --git a/iptables/ebtables-nft.8 b/iptables/ebtables-nft.8
-index 1fa5ad9388cc0..5bdc0bb8a939e 100644
+index d75aae240bc05..ed1bf8f2db55b 100644
 --- a/iptables/ebtables-nft.8
 +++ b/iptables/ebtables-nft.8
-@@ -52,6 +52,19 @@ ebtables \- Ethernet bridge frame table administration (nft-based)
+@@ -46,6 +46,19 @@ ebtables \- Ethernet bridge frame table administration (nft-based)
  .br
  
  .SH DESCRIPTION
@@ -139,9 +139,9 @@ index 1fa5ad9388cc0..5bdc0bb8a939e 100644
  .B ebtables
  is an application program used to set up and maintain the
  tables of rules (inside the Linux kernel) that inspect
-@@ -1111,6 +1124,6 @@ table. Also there is no support for
- .B string
- match. And finally, this list is probably not complete.
+@@ -1069,6 +1082,6 @@ has not been implemented, although
+ might replace them entirely given the inherent atomicity of nftables.
+ Finally, this list is probably not complete.
  .SH SEE ALSO
 -.BR xtables-nft "(8), " iptables "(8), " ip (8)
 +.BR xtables-nft "(8), " iptables "(8), " ip "(8), " nft (8)
@@ -205,7 +205,7 @@ index 99d89a1fe44ad..73d40bbfe9c52 100644
  iptables can use extended packet matching modules
  with the \fB\-m\fP or \fB\-\-match\fP
 diff --git a/iptables/iptables-restore.8.in b/iptables/iptables-restore.8.in
-index b4b62f92740d1..1bbf7a0d98d0a 100644
+index 20216842d8358..8f4811c72f2ec 100644
 --- a/iptables/iptables-restore.8.in
 +++ b/iptables/iptables-restore.8.in
 @@ -31,6 +31,19 @@ ip6tables-restore \(em Restore IPv6 Tables
@@ -228,7 +228,7 @@ index b4b62f92740d1..1bbf7a0d98d0a 100644
  .PP
  .B iptables-restore
  and
-@@ -87,7 +100,9 @@ from Rusty Russell.
+@@ -81,7 +94,9 @@ from Rusty Russell.
  .br
  Andras Kis-Szabo <kisza@sch.bme.hu> contributed ip6tables-restore.
  .SH SEE ALSO
@@ -273,7 +273,7 @@ index 7683fd3780f72..6fe50b2d446e5 100644
  The iptables-HOWTO, which details more iptables usage, the NAT-HOWTO,
  which details NAT, and the netfilter-hacking-HOWTO which details the
 diff --git a/iptables/iptables.8.in b/iptables/iptables.8.in
-index 999cf339845f9..895cc7b111eb9 100644
+index 627ff0e4da7a4..a8b31206d45b2 100644
 --- a/iptables/iptables.8.in
 +++ b/iptables/iptables.8.in
 @@ -55,6 +55,20 @@ match = \fB\-m\fP \fImatchname\fP [\fIper-match-options\fP]
@@ -308,7 +308,7 @@ index 999cf339845f9..895cc7b111eb9 100644
  The packet-filtering-HOWTO details iptables usage for
  packet filtering, the NAT-HOWTO details NAT,
 diff --git a/iptables/xtables-monitor.8.in b/iptables/xtables-monitor.8.in
-index b647a79eb64ed..bbccf009e8269 100644
+index a7f22c0d8c08e..e21d7ff23035f 100644
 --- a/iptables/xtables-monitor.8.in
 +++ b/iptables/xtables-monitor.8.in
 @@ -6,6 +6,17 @@ xtables-monitor \(em show changes to rule set and trace-events
@@ -330,5 +330,5 @@ index b647a79eb64ed..bbccf009e8269 100644
  .B xtables-monitor
  is used to monitor changes to the ruleset or to show rule evaluation events
 -- 
-2.32.0
+2.34.1
 
