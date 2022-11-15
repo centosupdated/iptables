@@ -15,8 +15,8 @@
 Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 URL: https://www.netfilter.org/projects/iptables
-Version: 1.8.7
-Release: 28%{?dist}
+Version: 1.8.8
+Release: 4%{?dist}
 Source: %{url}/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -29,32 +29,12 @@ Source8: ebtables-helper
 Source9: ebtables.service
 Source10: ebtables-config
 
-Patch1: 0001-ebtables-Exit-gracefully-on-invalid-table-names.patch
-Patch2: 0002-xtables-translate-Fix-translation-of-odd-netmasks.patch
-Patch3: 0003-Eliminate-inet_aton-and-inet_ntoa.patch
-Patch4: 0004-nft-arp-Make-use-of-ipv4_addr_to_string.patch
-Patch5: 0005-libxtables-Drop-leftover-variable-in-xtables_numeric.patch
-Patch6: 0006-extensions-libebt_ip6-Drop-unused-variables.patch
-Patch7: 0007-libxtables-Fix-memleak-in-xtopt_parse_hostmask.patch
-Patch8: 0008-nft-Avoid-memleak-in-error-path-of-nft_cmd_new.patch
-Patch9: 0009-nft-Avoid-buffer-size-warnings-copying-iface-names.patch
-Patch10: 0010-iptables-apply-Drop-unused-variable.patch
-Patch11: 0011-extensions-libebt_ip6-Use-xtables_ip6parse_any.patch
-Patch12: 0012-libxtables-Introduce-xtables_strdup-and-use-it-every.patch
-Patch13: 0013-extensions-libxt_string-Avoid-buffer-size-warning-fo.patch
-Patch14: 0014-iptables-nft-fix-Z-option.patch
-Patch15: 0015-nft-Fix-bitwise-expression-avoidance-detection.patch
-Patch16: 0016-extensions-sctp-Fix-nftables-translation.patch
-Patch17: 0017-doc-Add-deprecation-notices-to-all-relevant-man-page.patch
-Patch18: 0018-nft-cache-Sort-chains-on-demand-only.patch
-Patch19: 0019-nft-Increase-BATCH_PAGE_SIZE-to-support-huge-ruleset.patch
-Patch20: 0020-nft-Use-xtables_malloc-in-mnl_err_list_node_add.patch
-Patch21: 0021-doc-ebtables-nft.8-Adjust-for-missing-atomic-options.patch
-Patch22: 0022-ebtables-Dump-atomic-waste.patch
-Patch23: 0023-nft-Fix-for-non-verbose-check-command.patch
-Patch24: 0024-tests-shell-Assert-non-verbose-mode-is-silent.patch
-Patch25: 0025-extensions-SECMARK-Implement-revision-1.patch
-Patch26: 0026-extensions-SECMARK-Use-a-better-context-in-test-case.patch
+Patch01: 0001-doc-Add-deprecation-notices-to-all-relevant-man-page.patch
+Patch02: 0002-extensions-SECMARK-Use-a-better-context-in-test-case.patch
+Patch03: 0003-xshared-Fix-build-for-Werror-format-security.patch
+Patch04: 0004-tests-shell-Check-overhead-in-iptables-save-and-rest.patch
+Patch05: 0005-arptables-Support-x-exact-flag.patch
+Patch06: 0006-libxtables-Fix-unsupported-extension-warning-corner-.patch
 
 # pf.os: ISC license
 # iptables-apply: Artistic 2.0
@@ -72,7 +52,7 @@ BuildRequires: bison
 BuildRequires: flex
 BuildRequires: gcc
 BuildRequires: pkgconfig(libmnl) >= 1.0
-BuildRequires: pkgconfig(libnftnl) >= 1.1.5
+BuildRequires: pkgconfig(libnftnl) >= 1.1.6
 # libpcap-devel for nfbpf_compile
 BuildRequires: libpcap-devel
 BuildRequires: autoconf
@@ -470,6 +450,30 @@ fi
 %ghost %{_mandir}/man8/ebtables.8.gz
 
 %changelog
+* Tue Jul 05 2022 Phil Sutter <psutter@redhat.com> - 1.8.8-4
+- libxtables: Fix unsupported extension warning corner case
+
+* Wed Jun 08 2022 Phil Sutter <psutter@redhat.com> - 1.8.8-3
+- arptables: Support -x/--exact flag
+
+* Thu Jun 02 2022 Phil Sutter <psutter@redhat.com> - 1.8.8-2
+- tests: shell: Check overhead in iptables-save and -restore
+
+* Fri May 13 2022 Phil Sutter <psutter@redhat.com> - 1.8.8-1
+- new version
+
+* Fri Mar 18 2022 Phil Sutter <psutter@redhat.com> - 1.8.7-30
+- Use proto_to_name() from xshared in more places
+
+* Fri Mar 18 2022 Phil Sutter <psutter@redhat.com> - 1.8.7-29
+- libxtables: Boost rule target checks by announcing chain names
+- libxtables: Implement notargets hash table
+- nft: Reject standard targets as chain names when restoring
+- xshared: Merge and share parse_chain()
+- xshared: Prefer xtables_chain_protos lookup over getprotoent
+- nft: Speed up immediate parsing
+- nft: Simplify immediate parsing
+
 * Wed Feb 16 2022 Phil Sutter <psutter@redhat.com> - 1.8.7-28
 - extensions: SECMARK: Use a better context in test case
 
