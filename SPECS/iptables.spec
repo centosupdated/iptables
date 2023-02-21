@@ -17,7 +17,7 @@ Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 URL: http://www.netfilter.org/projects/iptables
 Version: 1.8.4
-Release: 23%{?dist}
+Release: 23%{?dist}.1
 Source: %{url}/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -110,6 +110,9 @@ Patch73: 0073-Improve-error-messages-for-unsupported-extensions.patch
 Patch74: 0074-nft-Fix-EPERM-handling-for-extensions-without-rev-0.patch
 Patch75: 0075-tests-shell-Check-overhead-in-iptables-save-and-rest.patch
 Patch76: 0076-libxtables-Fix-unsupported-extension-warning-corner-.patch
+Patch77: 0077-nft-shared-Introduce-__get_cmp_data.patch
+Patch78: 0078-ebtables-Support-p-Length.patch
+
 
 # pf.os: ISC license
 # iptables-apply: Artistic Licence 2.0
@@ -518,6 +521,10 @@ done
 %doc %{_mandir}/man8/ebtables*.8*
 
 %changelog
+* Wed Nov 23 2022 Phil Sutter <psutter@redhat.com> - 1.8.4-23.1
+- ebtables: Support '-p Length'
+- nft-shared: Introduce __get_cmp_data()
+
 * Fri Jul 01 2022 Phil Sutter <psutter@redhat.com> - 1.8.4-23
 - libxtables: Fix unsupported extension warning corner case
 - tests: shell: Check overhead in iptables-save and -restore
