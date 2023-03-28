@@ -16,7 +16,7 @@ Name: iptables
 Summary: Tools for managing Linux kernel packet filtering capabilities
 URL: https://www.netfilter.org/projects/iptables
 Version: 1.8.8
-Release: 4%{?dist}
+Release: 6%{?dist}
 Source: %{url}/files/%{name}-%{version}.tar.bz2
 Source1: iptables.init
 Source2: iptables-config
@@ -28,6 +28,7 @@ Source7: arptables.service
 Source8: ebtables-helper
 Source9: ebtables.service
 Source10: ebtables-config
+Source11: iptables-test.stderr.expect
 
 Patch01: 0001-doc-Add-deprecation-notices-to-all-relevant-man-page.patch
 Patch02: 0002-extensions-SECMARK-Use-a-better-context-in-test-case.patch
@@ -35,6 +36,8 @@ Patch03: 0003-xshared-Fix-build-for-Werror-format-security.patch
 Patch04: 0004-tests-shell-Check-overhead-in-iptables-save-and-rest.patch
 Patch05: 0005-arptables-Support-x-exact-flag.patch
 Patch06: 0006-libxtables-Fix-unsupported-extension-warning-corner-.patch
+Patch07: 0007-nft-fix-ebtables-among-match-when-mac-ip-addresses-a.patch
+Patch08: 0008-nft-un-break-among-match-with-concatenation.patch
 
 # pf.os: ISC license
 # iptables-apply: Artistic 2.0
@@ -184,6 +187,7 @@ nftables compatibility for iptables, arptables and ebtables.
 
 %prep
 %autosetup -p1
+cp %{SOURCE11} .
 
 %build
 ./autogen.sh
@@ -450,6 +454,13 @@ fi
 %ghost %{_mandir}/man8/ebtables.8.gz
 
 %changelog
+* Wed Dec 07 2022 Phil Sutter <psutter@redhat.com> - 1.8.8-6
+- Add expected testsuite result
+
+* Tue Dec 06 2022 Phil Sutter <psutter@redhat.com> - 1.8.8-5
+- nft: un-break among match with concatenation
+- nft: fix ebtables among match when mac+ip addresses are used
+
 * Tue Jul 05 2022 Phil Sutter <psutter@redhat.com> - 1.8.8-4
 - libxtables: Fix unsupported extension warning corner case
 
