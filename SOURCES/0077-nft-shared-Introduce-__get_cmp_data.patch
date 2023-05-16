@@ -1,4 +1,4 @@
-From f224f2763d3502b159286bcc90e769580b9f07b0 Mon Sep 17 00:00:00 2001
+From c76e3088d700ce416a2ff109168ce124ec1cebf7 Mon Sep 17 00:00:00 2001
 From: Phil Sutter <phil@nwl.cc>
 Date: Tue, 27 Sep 2022 23:15:37 +0200
 Subject: [PATCH] nft-shared: Introduce __get_cmp_data()
